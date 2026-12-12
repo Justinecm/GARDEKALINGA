@@ -33,3 +33,5 @@ frontend/tsconfig.tsbuildinfo
 
 # chat attachment snapshot (source was extracted into the repo root)
 .cloud-attachments/
+
+.secrets/

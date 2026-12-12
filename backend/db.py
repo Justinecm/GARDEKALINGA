@@ -52,6 +52,11 @@ def init_engine(url: str, serverless: bool = False) -> Engine:
             connect_args["ssl"] = {"ca": certifi.where()}
         kwargs["pool_pre_ping"] = True
         kwargs["pool_recycle"] = 280
+    elif url.startswith("postgresql"):
+        # Supabase/Postgres poolers (PgBouncer, transaction mode) do not support
+        # server-side prepared statements; psycopg uses them by default.
+        if "pooler.supabase.com" in url or "pooler" in url:
+            connect_args["prepare_threshold"] = None
     if serverless:
         kwargs["poolclass"] = NullPool
     _engine = create_engine(url, connect_args=connect_args, **kwargs)
